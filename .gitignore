@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+backend/vendor/
+backend-old/vendor/
+
+# Environment
+.env
+.env.local
+.env.*.local
+backend/.env
+backend/.env.*
+!backend/.env.example
+!.env.example
+
+# Build output
+dist/
+build/
+backend/public/build/
+backend/public/hot/
+
+# Logs & cache
+*.log
+backend/storage/logs/*
+!backend/storage/logs/.gitignore
+backend/bootstrap/cache/*
+!backend/bootstrap/cache/.gitignore
+.phpunit.result.cache
+.phpunit.cache
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Laravel storage (keep structure, ignore generated files)
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/app/public/*
+!backend/storage/**/.gitignore

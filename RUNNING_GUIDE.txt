@@ -1,0 +1,225 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                  HOW TO RUN THE JOB LISTING WEBSITE                  ║
+║                         Quick Visual Guide                           ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ STEP 1: START XAMPP                                                 │
+└──────────────────────────────────────────────────────────────────────┘
+
+    1. Open XAMPP Control Panel
+    2. Click [Start] next to MySQL
+    3. Click [Admin] next to MySQL
+    4. Create database: job_listing_db
+    
+    ✓ MySQL should show GREEN "Running"
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ STEP 2: RUN BACKEND SETUP (One-time only)                           │
+└──────────────────────────────────────────────────────────────────────┘
+
+    Open Command Prompt in project folder:
+    
+    > setup-backend.bat
+    
+    This will:
+    ✓ Install Laravel dependencies
+    ✓ Setup environment
+    ✓ Create database tables
+    ✓ Add initial data (admin user, categories)
+    ✓ Start Laravel server
+    
+    Backend will run at: http://localhost:8000
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ STEP 3: RUN FRONTEND SETUP (One-time only)                          │
+└──────────────────────────────────────────────────────────────────────┘
+
+    Open a NEW Command Prompt:
+    
+    > setup-frontend.bat
+    
+    This will:
+    ✓ Install React dependencies
+    ✓ Setup environment
+    ✓ Start development server
+    
+    Frontend will run at: http://localhost:5173
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ STEP 4: OPEN WEBSITE                                                │
+└──────────────────────────────────────────────────────────────────────┘
+
+    Open your browser:
+    
+    🌐 http://localhost:5173
+    
+    You should see the Job Listing Website!
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                         SYSTEM OVERVIEW                              ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+    ┌─────────────────────────────────────────────────────────────┐
+    │                    YOUR COMPUTER                            │
+    │                                                             │
+    │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐    │
+    │  │    XAMPP     │  │  Terminal 1  │  │  Terminal 2  │    │
+    │  │   MySQL DB   │  │   Backend    │  │  Frontend    │    │
+    │  │              │  │   Laravel    │  │    React     │    │
+    │  │ Port: 3306   │  │ Port: 8000   │  │ Port: 5173   │    │
+    │  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘    │
+    │         │                 │                  │             │
+    │         └─────────────────┴──────────────────┘             │
+    │                           │                                │
+    │                  ┌────────▼────────┐                       │
+    │                  │    Browser      │                       │
+    │                  │ localhost:5173  │                       │
+    │                  └─────────────────┘                       │
+    └─────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                        DEFAULT LOGINS                                ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+    ┌─────────────────────────────────────────────────────────────┐
+    │ ADMIN ACCOUNT                                               │
+    │ Email:    admin@jobconnect.com                              │
+    │ Password: password                                          │
+    │                                                             │
+    │ Can: Approve companies, manage users, view all data         │
+    └─────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────┐
+    │ TEST JOB SEEKER                                             │
+    │ Email:    john@example.com                                  │
+    │ Password: password                                          │
+    │                                                             │
+    │ Can: Browse jobs, apply for jobs, save jobs                 │
+    └─────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                      TESTING THE SYSTEM                              ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+    1. REGISTER AS JOB SEEKER
+       → Go to http://localhost:5173
+       → Click "Register"
+       → Choose "Job Seeker"
+       → Fill form and submit
+       → You're logged in!
+       → Browse and apply for jobs
+
+    2. REGISTER AS EMPLOYER
+       → Click "Logout"
+       → Click "Register"
+       → Choose "Employer"
+       → Fill company details
+       → Submit
+       → Status: "Pending Approval"
+
+    3. APPROVE COMPANY (as Admin)
+       → Logout
+       → Login as admin@jobconnect.com
+       → Go to Admin Dashboard
+       → Click "Pending Companies"
+       → Click "Approve" for the company
+       → Company can now post jobs!
+
+    4. POST A JOB (as Employer)
+       → Logout
+       → Login as the employer
+       → Go to Employer Dashboard
+       → Click "Post New Job"
+       → Fill job details
+       → Submit
+       → Job is now live!
+
+    5. APPLY FOR JOB (as Job Seeker)
+       → Logout
+       → Login as job seeker
+       → Browse jobs
+       → Click on a job
+       → Click "Apply"
+       → Upload resume
+       → Submit application
+       → Track in dashboard!
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                      COMMON PROBLEMS                                 ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+    ❌ "Database connection error"
+    ✓ Solution: Make sure XAMPP MySQL is running (green)
+    ✓ Check database "job_listing_db" exists in phpMyAdmin
+
+    ❌ "Port 8000 already in use"
+    ✓ Solution: Close other programs using port 8000
+    ✓ Or use: php artisan serve --port=8001
+
+    ❌ "Cannot connect to backend"
+    ✓ Solution: Make sure backend terminal is running
+    ✓ Check http://localhost:8000 in browser
+
+    ❌ "CORS error"
+    ✓ Solution: Restart backend server
+    ✓ Check backend/config/cors.php has localhost:5173
+
+    ❌ Red lines in VS Code
+    ✓ Solution: Run "npm install"
+    ✓ Restart VS Code
+    ✓ Restart TypeScript server (Ctrl+Shift+P)
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                    STOPPING THE SYSTEM                               ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+    When you're done:
+    
+    1. Backend Terminal: Press Ctrl+C
+    2. Frontend Terminal: Press Ctrl+C
+    3. XAMPP: Click "Stop" for MySQL
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                    RUNNING AGAIN LATER                               ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+    Next time you want to use the system:
+    
+    1. Start XAMPP MySQL
+    
+    2. Terminal 1:
+       cd backend
+       php artisan serve
+    
+    3. Terminal 2:
+       npm run dev
+    
+    4. Browser:
+       http://localhost:5173
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                      IMPORTANT URLS                                  ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+    Frontend:     http://localhost:5173
+    Backend API:  http://localhost:8000/api
+    phpMyAdmin:   http://localhost/phpmyadmin
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                      NEED MORE HELP?                                 ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+    📖 START_HERE.md          - Super quick start
+    📖 HOW_TO_RUN.md          - Detailed running guide
+    📖 SETUP_INSTRUCTIONS.md  - Complete setup guide
+    📖 QUICK_REFERENCE.md     - Quick commands
+    📖 TYPESCRIPT_SETUP.md    - Fix TypeScript issues
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                         SUCCESS!                                     ║
+║                                                                      ║
+║  If you can see the website at http://localhost:5173, you're done!  ║
+║                                                                      ║
+║                    🎉 Happy Coding! 🚀                               ║
+╚══════════════════════════════════════════════════════════════════════╝
